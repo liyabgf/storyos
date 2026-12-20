@@ -1,0 +1,8 @@
+# StoryOS 宿主插件行：仅由本插件包声明，不修改其他插件。
+- insert:
+    - id: storyos
+      name: 'storyos-dsh'
+      config:
+        dataDir: !!js process.env.STORYOS_DATA_DIR || ''
+        maxDraftVersions: 3
+        maxConcurrentCandidates: 2

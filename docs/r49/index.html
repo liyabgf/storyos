@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>雾港来信 · StoryOS 交互样板</title>
+<style>
+:root{--ink:#203047;--blue:#2459be;--lite:#e6eefc;--dim:#60738a;--rule:#d9e2eb;--bg:#eff3f8;--paper:#fffefa;--sh:0 3px 6px #1832530a,0 14px 36px #1832530a;--serif:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;--size:19px}
+*{box-sizing:border-box}body{margin:0;font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);overflow:hidden}button,input,textarea,select{font:inherit;color:inherit}button{border:0;background:transparent;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 11px;border-radius:9px;transition:background .16s,color .16s}button:hover{background:#dae5f3;color:var(--blue)}button:disabled{opacity:.45;cursor:default}button:focus-visible,[tabindex]:focus-visible{outline:2px solid #4379c7;outline-offset:2px}button svg,.icon{width:18px;height:18px;flex:none}button svg{stroke-width:1.65}.ib{width:34px;height:34px;padding:0;color:var(--dim)}button.primary{color:white;background:linear-gradient(165deg,#4077d4,#2356b6);box-shadow:inset 0 1px 1px #ffffff52,0 3px 7px #2459be26}button.primary:hover{background:#194aab}button.soft{color:var(--blue);background:var(--lite)}button.soft:hover{background:#d5e5ff}.line{border:1px solid var(--rule);background:#ffffffb5;box-shadow:0 1px 2px #23395308}.flex,header,.row,.foot,nav,.tools,.brand,.head{display:flex;align-items:center}.grow{flex:1}.flex{gap:8px}.row{gap:10px;flex-wrap:wrap}.small,small{font-size:12px;color:var(--dim)}.blue{color:var(--blue)}strong{font-weight:610}h1,h2,h3,p{margin:0}header{height:66px;gap:16px;padding:0 23px;background:#f7f9fc;border-bottom:1px solid var(--rule);position:relative;z-index:4}.brand{gap:8px;font-size:19px;font-weight:700;letter-spacing:-.6px}.brand img{width:39px;height:39px}.sep{height:18px;width:1px;background:#d2dce8}.tools{gap:4px}.book{font-weight:570;font-size:15px}.tabs{background:#e7edf5;box-shadow:inset 0 1px 3px #29395f0e,0 1px #fff;gap:3px;padding:4px;border-radius:13px}.tabs button{font-size:14px;color:#54677c;padding:5px 20px}.tabs .on,.tabs button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 2px 5px #18325314,0 0 0 1px #23395305;font-weight:600}header .tabs{position:absolute;left:50%;transform:translateX(-50%)}#app{height:100vh;height:100dvh;display:flex;flex-direction:column}#workspace{min-height:0;flex:1;display:flex}#nav{width:clamp(215px,17.7vw,272px);padding:22px 16px 16px;display:flex;flex-direction:column;background:linear-gradient(145deg,#f5f8fc,#edf2f8);border-right:1px solid var(--rule);overflow:auto}#nav[hidden],aside[hidden],.hide,[hidden]{display:none!important}.cover{width:57px;height:79px;object-fit:cover;flex:none;border-radius:2px 5px 5px 2px;box-shadow:0 5px 9px #243b5a29}.volume{margin:2px 6px 28px;gap:14px}.volname{font-family:var(--serif);font-weight:bold;font-size:19px;letter-spacing:1px}.eyebrow{font-size:12px;color:#61758c;font-weight:570;letter-spacing:.1em}.navlabel{margin:0 3px 10px 9px}.navlabel .ib{width:27px;height:26px}.group{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#516682;padding:7px}.chapter{width:100%;padding:10px 12px;justify-content:flex-start;text-align:left;font-size:14px;gap:12px;margin:2px 0;white-space:normal;align-items:baseline}.chapter .num{color:#8291a6;font-size:12px;letter-spacing:.035em;font-variant-numeric:tabular-nums}.chapter.active{background:#deE9fa;color:#1c53ab;font-weight:590}.chapter.active .num{color:var(--blue)}.chapter svg{margin-left:auto;width:15px}.navbottom{margin:25px 5px 0;padding-top:12px;border-top:1px solid var(--rule);font-size:12px;color:var(--dim)}.navbottom button{padding:6px}#stage{flex:1;min-width:0;min-height:0;position:relative;display:flex;flex-direction:column;background:#fbfcfd}#stage[data-view=desk]{background:var(--paper)}.head{gap:10px;height:57px;flex:none;padding:0 20px;color:#5e7086;font-size:13px}.head strong{color:var(--ink);font-size:15px}.head .ib{width:30px;height:30px}.scroller{flex:1;overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#ced8e3 transparent}.manuscript{max-width:744px;margin:0 auto;padding:clamp(26px,6vh,80px) clamp(32px,4.4vw,72px) 120px;box-sizing:content-box}.folio{color:#7185a0;letter-spacing:.17em;font-size:12px;display:flex;align-items:center;gap:16px}.folio:after{content:"";display:block;height:1px;width:46px;background:#b9c8da}.manuscript h1{font:700 33px/1.45 var(--serif);letter-spacing:.08em;margin:8px 0 30px}#pageText,.prose{font:var(--size)/2.03 var(--serif);letter-spacing:.035em;color:#213044;white-space:pre-wrap;overflow-wrap:anywhere;text-align:justify;outline:none;caret-color:#175adb}#pageText{min-height:45vh;padding-bottom:50px}::selection{background:#d8e7fe;color:#123673}.foot{font-size:12px;color:#708096;padding:10px 24px;gap:17px;min-height:43px;border-top:1px solid #e9edf2;flex-wrap:wrap}.dot{height:6px;width:6px;border-radius:50%;background:#459682;display:inline-block;margin-right:6px;vertical-align:2px}.foot button{padding:0 2px}.foot svg{width:15px}aside{width:clamp(344px,28vw,430px);min-width:0;display:flex;flex-direction:column;border-left:1px solid #dce4ed;background:linear-gradient(165deg,#f7f9fc,#edf3fa);position:relative}.spark{color:var(--blue);width:23px;height:23px}.avatar{font-weight:600;color:#245198;display:flex;align-items:center;gap:7px}.avatar svg{width:17px;height:17px}.assistant{line-height:1.86;color:#2a3b52;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}.chatlog{padding:12px 23px 25px;scroll-behavior:smooth}.user{width:fit-content;max-width:91%;margin:5px 0 25px auto;background:#e0ebfc;color:#1f426f;box-shadow:inset 0 0 0 1px #316dd00b;border-radius:16px 16px 4px 16px;padding:12px 16px;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere}.idea{margin:14px 0;padding:0 0 0 15px;border-left:2px solid #c4d5eb}.idea b{font-weight:600;color:#273e5c;display:block;font-size:15px;margin:5px 0 4px}.idea.chosen{border-color:#3e70c6}.idea .action{margin:9px 0 0 -4px}.message{margin-bottom:24px}.message .avatar{margin-bottom:10px}.action{font-size:13px;padding:5px 9px;color:var(--blue);background:#e6effc}.action svg{width:15px}.composer{margin:10px 17px 16px;padding:11px 12px;background:#fff;border:1px solid #d8e2ee;border-radius:18px;box-shadow:var(--sh)}.composer:focus-within{border-color:#80a8de;box-shadow:0 0 0 3px #416cbd0e}.composer textarea{display:block;border:0;outline:none;resize:vertical;width:100%;min-height:64px;padding:4px 5px 12px;background:transparent;font-size:15px}.composer textarea::placeholder{color:#8693a7}.composer .primary{border-radius:50%;width:32px;height:32px;padding:0}.chip{display:inline-flex;max-width:100%;gap:6px;padding:4px 9px;border-radius:8px;background:#eef4fe;font-size:12px;align-items:center;color:#275593;overflow-wrap:anywhere}.chip .ib{height:20px;width:18px;color:inherit}.chip .ib svg{width:14px}.chips{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 6px;max-height:104px;overflow:auto}.chatwide #stage,.chatwide #nav{display:none}.chatwide aside{width:100%;border:none}.chatwide .chatlog,.chatwide .composer,.chatwide aside>.head{width:min(760px,95%);margin-left:auto;margin-right:auto}.chatwide .chatlog{font-size:16px}.compare{padding:24px 4% 90px}.comparegrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1480px;margin:auto}.draft{padding:27px clamp(18px,2.5vw,42px) 38px;background:white;border:1px solid var(--rule);box-shadow:var(--sh);border-radius:18px}.draft h2{font:600 23px/1.6 var(--serif);margin:13px 0 21px}.draft .prose{font-size:18px;line-height:2.05}.draft .prose button{display:inline;white-space:pre-wrap;font:inherit;letter-spacing:inherit;padding:0;border-radius:3px;text-align:inherit}.draft .prose button:hover,.draft .prose .picked{background:#e1edff;color:#194f9e}.draft .row{margin-top:23px}.comparebar{max-width:1480px;margin:0 auto 18px}.comparebar .tabs{display:none}.floater{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:10;background:#1c3355;color:white;box-shadow:0 10px 38px #10244530;border-radius:16px;padding:10px 15px;max-width:94vw;white-space:normal}.floater button{color:white}.floater .primary{background:#fff;color:#2355b4}.floater button:hover{background:#486793;color:white}.floatText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:44vw}.pop{position:fixed;z-index:12;padding:6px;background:#183458;box-shadow:0 5px 22px #182a4440;border-radius:10px}.pop button{color:#fff;font-size:13px}.pop button:hover{background:#2d5685}
+dialog{padding:24px;border:1px solid #d6e0ee;border-radius:20px;box-shadow:0 30px 80px #17284735;width:min(530px,93vw);color:inherit;max-height:85vh;overflow:auto}dialog::backdrop{background:rgba(33,54,84,.25);backdrop-filter:blur(4px)}dialog h2{font-size:18px}.dialogbody{margin:16px 0 0;white-space:pre-line;line-height:1.9}.dialogbody .prose{font-size:17px;max-height:32vh;overflow:auto;background:#f6f8fb;padding:14px;border-radius:8px}.dialogbody input,.dialogbody select{display:block;width:100%;padding:8px;border:1px solid #cbd7e4;border-radius:8px;background:white;margin:10px 0 18px}.dialogbody button{margin-top:8px}.dialogbody .choice{display:flex;width:100%;justify-content:flex-start;text-align:left;white-space:normal;gap:12px;padding:10px 12px}.dialogbody .hint{margin-top:12px;font-size:13px;color:var(--dim)}.dialogbody ins{background:#d6f4eb;color:#126751;text-decoration:none}del{background:#f8ddd9;color:#934333}#toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#1b304e;color:#fff;padding:10px 18px;box-shadow:var(--sh);z-index:30;border-radius:11px;font-size:14px;pointer-events:none;min-width:210px;text-align:center}.drop{outline:2px dashed #4278c6;outline-offset:-9px}.mapstage{display:flex;flex:1;min-height:0}.map{position:relative;flex:1;min-width:0;overflow:hidden;background:radial-gradient(circle,#c9d6e5 .8px,transparent 1px) 0 0/19px 19px,radial-gradient(ellipse at 45% 44%,#fff,#eff4fb);border-top:1px solid var(--rule)}.map svg.canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.canvas text{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}.node{cursor:pointer;outline:none}.node:hover .plate,.node:focus .plate{stroke:#4378c9;stroke-width:2}.edge text{font-size:13px;fill:#536f92;text-anchor:middle;paint-order:stroke;stroke:#f8fbff;stroke-width:7;stroke-linejoin:round}.mapinfo{width:306px;padding:24px 22px;border-left:1px solid var(--rule);border-top:1px solid var(--rule);background:#f7f9fc;overflow:auto}.mapinfo h2{font:700 24px/1.6 var(--serif);margin:10px 0 15px}.mapinfo q{display:block;margin:12px 0;background:white;border-radius:10px;padding:16px;line-height:1.9;font-family:var(--serif);font-size:16px}.mapinfo hr{border:0;border-top:1px solid var(--rule);margin:21px 0}.mapinfo .row{margin-top:12px}.maptools{position:absolute;bottom:18px;left:20px;border-radius:13px;display:flex;align-items:center;background:#fff;box-shadow:var(--sh);border:1px solid var(--rule);padding:4px}.maptools small{min-width:52px;text-align:center}.maplegend{position:absolute;top:17px;left:20px;display:flex;gap:15px;font-size:12px;color:#576f8a}.key{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.materials{width:min(790px,90%);margin:34px auto}.materials h2{font:700 28px var(--serif);margin:12px 0 22px}.material{border-top:1px solid var(--rule);padding:21px 8px;display:flex;align-items:center;gap:20px}.material p{color:var(--dim);margin:5px 0}.material strong{font-size:16px}.sampleTag{font-size:12px;letter-spacing:.025em;color:#536b89}.sampleTag:hover{text-decoration:underline}.scrollshadow{flex:1}
+@media(max-width:1200px){.volume{gap:8px}.volname{font-size:17px}.manuscript{padding:35px 38px 100px}#nav{width:208px;padding-inline:11px}header{gap:10px;padding:0 15px}.tabs button{padding-inline:13px}aside{width:334px}.mapinfo{width:265px}}
+@media(max-width:1099px){#nav{display:none}#nav.open{display:flex;position:absolute;left:0;top:66px;bottom:0;z-index:3;box-shadow:12px 0 40px #21304424;width:235px}.brand span{display:none}.mapinfo{width:250px}.manuscript{padding-inline:5vw}}
+@media(max-width:860px){header .tabs{position:static;transform:none}.book,.brand+.sep,#saveLabel{display:none}.tabs button{padding-inline:9px}aside{position:absolute;right:0;top:66px;bottom:0;box-shadow:-12px 0 40px #2130441f;width:min(400px,100%);z-index:2}.chatwide aside{position:relative;top:auto}.mapstage{flex-direction:column;overflow:auto}.map{min-height:400px}.mapinfo{width:auto;overflow:visible}.comparegrid{display:block}.comparebar .tabs{display:flex}.draft:not(.shown){display:none}.comparebar .small{display:none}.head{padding:0 12px;gap:6px}.manuscript{padding:20px 7vw 105px}.sampleTag{font-size:11px}.foot{gap:9px;padding:10px}.material{flex-wrap:wrap}.floater{width:90vw}.floatText{display:none}}
+@media(max-width:590px){header{height:57px;gap:2px;padding:0 8px}.brand img{width:32px;height:32px}.tabs button svg,header .tools .sep,header .tools .ib:not(:last-child),.sampleTag{display:none}header .tabs button{font-size:13px;padding-inline:10px}header .tools>button{padding:5px 8px}#nav.open,aside{top:57px}.tools{gap:0}.head{font-size:12px}.manuscript h1{font-size:28px}.head .minor{display:none}.maplegend{font-size:11px;gap:7px;left:10px}.maptools{bottom:8px;left:9px}.draft{padding:20px}.foot{font-size:11px}.foot .minor{display:none}.map svg.canvas{min-width:550px;transform-origin:left center}.map{overflow:auto}.row{gap:7px}}
+
+#nav{scrollbar-width:thin}.chapter{position:relative}.chapter.active:before{content:"";position:absolute;left:0;width:3px;top:25%;height:50%;border-radius:2px;background:#376ec8}
+button svg{vertical-align:middle}.head .minor{white-space:nowrap}.canvas .edge text{font-size:14px}
+.chatlog{scrollbar-width:thin}.head .avatar{font-size:14px}.idea b{letter-spacing:.015em}
+#pageText{line-height:1.92}.brand img{filter:drop-shadow(0 1px 1px #29436314)}
+@media(min-width:1100px) and (max-height:850px){.volume{margin-bottom:12px}.chapter{padding-block:7px}.navbottom{margin-top:12px}.manuscript{padding-top:28px}.chatlog{padding-top:5px}.composer{margin-top:4px}}
+@media(max-width:1099px){.mapstage:has(+ aside){min-width:0}.volume{margin-bottom:12px}}
+@media(max-width:590px){.head{gap:3px}.head button{padding-inline:7px}.head .ib{width:27px}.head strong{font-size:13px}.head .sep{display:none}.mapinfo{padding:18px}.map .canvas{min-width:0}.map{min-height:365px}.mapstage{display:block}.map svg.canvas{height:365px}.foot button{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+:root{--mist:#ecf0f8;--lift:-4px -4px 9px #ffffffed,4px 5px 10px #283f6a24,inset 0 1px 1px #fff;--well:inset 3px 3px 7px #4258781c,inset -3px -3px 7px #ffffffed}
+header,aside,#nav,.mapinfo,#stage[data-view=world]>.head{background:var(--mist);border-color:#d9e1ee}
+header{box-shadow:0 2px 10px #3c52660a}
+header .tabs,.mapfilters{box-shadow:var(--well);background:#e5ebf4;padding:5px;border-radius:16px}
+header .tabs .on,.raise,.maptools,.mapfilters .soft,.mapinfo .line,.composer .line,header .soft,.head .line,.chapter.active{
+ background:linear-gradient(145deg,#f8fbff,#edf1fa);border-color:transparent;box-shadow:var(--lift);color:#245195;border-radius:12px}
+.raise:hover,.mapinfo .line:hover,.head .line:hover{background:#fafcff;color:#1244a2}
+.raise:active,.maptools button:active{box-shadow:var(--well)}
+#chat>.head{padding-inline:18px;gap:9px;min-height:70px}
+.threadTitle{flex:1;min-width:0;display:block;overflow:hidden;text-overflow:ellipsis;text-align:left;padding:6px 2px;font-weight:600;color:var(--ink);white-space:nowrap}
+.threadTitle svg{margin-right:7px}.threadTitle:after{content:'⌄';margin-left:6px;color:var(--dim)}
+#chat .raise{white-space:nowrap;padding:6px 10px;font-weight:600}
+#chat .user{background:#e0e9f9;box-shadow:inset 1px 2px 5px #273b6412,0 1px 2px #fff}
+#chat .idea{border:0;border-radius:15px;background:var(--mist);box-shadow:var(--lift);margin:16px 5px;padding:15px 17px}
+#chat .idea .action{padding:4px 0;color:#29538c;background:none}
+#chat .composer,.mapinfo q{box-shadow:var(--well);background:#f4f7fc;border:0}
+#chat .composer{padding:16px 18px;border-radius:22px}
+#chat .composer:focus-within{outline:1px solid #98aed2}
+.composer .primary{box-shadow:0 4px 8px #32508938,inset 0 2px 2px #ffffff45}
+.welcome{text-align:center;margin:12vh auto;color:var(--dim)}.welcome svg{width:56px;height:56px;color:#237888;box-shadow:var(--lift);padding:14px;border-radius:50%}
+.welcome h2{font:600 23px var(--serif);color:var(--ink)}
+@media(max-width:1099px){#chat>.head{gap:4px;padding:0 12px}.threadTitle{font-size:13px}}
+
+.map{background:radial-gradient(ellipse at 48% 44%,#fcfdff,#e8eef6);border-color:#dfe6f1;box-shadow:inset 0 6px 16px #52617c0a}
+.mapinfo{box-shadow:-4px 1px 14px #62738f10}
+.mapinfo q{margin:15px 0;padding:18px}
+.mapinfo h2{font-size:28px}
+.maphead{height:67px;gap:24px;padding:0 24px}.mapfilters{border-radius:14px;gap:4px}
+.mapfilters button{padding:4px 12px;font-size:13px}
+.maplegend,.maphint{pointer-events:none}
+.maphint{position:absolute;right:23px;bottom:26px}
+.node,.map svg.canvas{cursor:grab;user-select:none;-webkit-user-select:none}
+.node:hover,.node:focus-visible{filter:drop-shadow(0 0 5px #33799f70)}
+.map svg.canvas.moving,.moving .node{cursor:grabbing}
+.map svg.canvas{min-width:0;position:absolute;inset:40px 0 64px;height:calc(100% - 104px)}
+.canvas .edge text{font-size:14px;stroke:#f4f8fc;stroke-width:6px}
+#request{display:flex;gap:12px;margin:15px 0 20px}
+#request input{flex:1;min-width:0}#request button{white-space:nowrap}
+#stage[data-view=world]{container-type:inline-size}
+@container(max-width:960px){.maphint{display:none}.maphead{gap:7px;padding-inline:10px}.mapinfo{width:225px;padding:18px 15px}}
+@container(max-width:730px){.mapstage{flex-direction:column;overflow:auto}.map{min-height:420px;overflow:hidden}.mapinfo{width:auto;overflow:visible}.maphead strong:not(:only-child){font-size:14px}.maphead:has(.mapfilters) strong{display:none}.mapfilters button,.maphead .raise{padding:5px 7px;font-size:12px}.maphead{gap:3px}.maptools{left:50%;transform:translateX(-50%);bottom:10px}.maphead .raise{white-space:nowrap}}
+@container(max-width:480px){.map{min-height:330px}.map svg.canvas{inset:35px 0 58px;height:calc(100% - 93px)}.canvas .edge text{font-size:21px}.node text:first-of-type{font-size:21px}.mapfilters{gap:0}}
+</style></head>
+<body><div id="app"><header id="header"></header><div id="workspace"><nav id="nav"></nav><main id="stage"></main><aside id="chat"></aside></div></div>
+<div class="pop" id="pop" hidden></div><div class="floater" id="pick" hidden></div><div id="toast" hidden role="status"></div><dialog id="dlg"></dialog><input type="file" multiple accept=".txt,.md,.png,image/png,text/plain,text/markdown" id="files" hidden>
+<script>
+const $=s=>document.querySelector(s), H=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const paths={
+ book:'M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-4-2-10 1v14',world:'M10 11 6 6m8 5 4-5m-5 8 4 4M8 14l-3 4M8 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0M7 19a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M15 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ file:'M4 3h10l6 6v12H4zM14 3v6h6M8 13h8m-8 4h5', files:'M3 5v15M7 5v15M11 5v15M15 6l3-1 4 14-3 1z',chev:'M6 9l6 6 6-6', chat:'M21 11c0 5-4 9-9 9a12 12 0 0 1-4-.8l-5 1.6 1.5-5A9 9 0 1 1 21 11ZM8 11h.2m3.8 0h.2m3.8 0h.2', undo:'M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 7', more:'M5 12h.2M12 12h.2M19 12h.2', side:'M2 4h20v16H2ZM9 4v16', close:'M6 6l12 12M18 6 6 18', plus:'M5 12h14M12 5v14', up:'M12 20V4M5 11l7-7 7 7', back:'M20 12H4m7-7-7 7 7 7', focus:'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5', expand:'M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',stack:'M3 5h7v14H3zm11 0h7v14h-7z', clip:'M21 11 11 21A6 6 0 0 1 3 13L14 2a4 4 0 0 1 6 6L9 19a2 2 0 0 1-3-3L16 6', arrow:'M4 12h16m-7-7 7 7-7 7',cliptext:'M4 5h6v7H6l-2 6m10-13h6v7h-4l-2 6', pen:'M4 16 16 4l4 4L8 20l-5 1zM14 6l4 4', check:'M4 12l5 5L20 6', minus:'M4 12h16',spark:'M11 3Q11 12 2 12Q11 12 11 21Q11 12 20 12Q11 12 11 3ZM20 2v5m-2.5-2.5h5',bookmark:'M6 3h12v18l-6-4-6 4z',history:'M3 11a9 9 0 1 1 2 7M3 4v7h6m3-4v5l3 2', right:'M9 6l6 6-6 6',folder:'M2 5h8l2 3h10v12H2z',audio:'M4 10v4m4-9v14m4-16v18m4-15v12m4-8v4'}
+function icon(key){return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="'+(key==='more'?3:1.7)+'" d="'+paths[key]+'"/></svg>'}
+const btn=(cmd,label='',ico='',cls='',title='')=>'<button type="button" data-act="'+cmd+'" class="'+cls+(label?'':' ib')+'" title="'+H(title||label)+'" aria-label="'+H(title||label)+'">'+(ico?icon(ico):'')+H(label)+'</button>'
+const logo='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTAyNCAxMDI0IiB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0Ij4KPHRpdGxlPlN0b3J5T1Mg4oCUIFR1cm5pbmcgUGFnZXM8L3RpdGxlPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJjYXNlIiB4MT0iLjE1IiB5MT0iMCIgeDI9Ii44NCIgeTI9IjEiPgo8c3RvcCBzdG9wLWNvbG9yPSIjOGJhZWRiIi8+PHN0b3Agb2Zmc2V0PSIuMTgiIHN0b3AtY29sb3I9IiMzMDVjOWMiLz48c3RvcCBvZmZzZXQ9Ii41NiIgc3RvcC1jb2xvcj0iIzEzMmQ2MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA3MTIyYiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImVkZ2UiIHgyPSIwIiB5Mj0iMSI+CjxzdG9wIHN0b3AtY29sb3I9IiNiNGRkZmYiLz48c3RvcCBvZmZzZXQ9Ii4xOCIgc3RvcC1jb2xvcj0iIzY0OTFjNiIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiMyMDM5NjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYzFjNDEiLz4KPC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJjb3ZlciIgY3g9Ii4yNSIgY3k9Ii0uMTUiIHI9IjEuMyI+CjxzdG9wIHN0b3AtY29sb3I9IiM1Mjg5YzkiLz48c3RvcCBvZmZzZXQ9Ii4zMiIgc3RvcC1jb2xvcj0iIzI1NGU5NCIvPjxzdG9wIG9mZnNldD0iLjYyIiBzdG9wLWNvbG9yPSIjMTIzMTZiIi8+PHN0b3Agb2Zmc2V0PSIuOSIgc3RvcC1jb2xvcj0iIzBhMWQ0NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA5MTYzOCIvPgo8L3JhZGlhbEdyYWRpZW50Pgo8cmFkaWFsR3JhZGllbnQgaWQ9InNreSIgY3g9Ii45OCIgY3k9Ii44NiIgcj0iLjg1Ij4KPHN0b3Agc3RvcC1jb2xvcj0iIzEwN2FiNyIvPjxzdG9wIG9mZnNldD0iLjQ5IiBzdG9wLWNvbG9yPSIjMDg1NWFkIiBzdG9wLW9wYWNpdHk9Ii41Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDUyNjZhIiBzdG9wLW9wYWNpdHk9IjAiLz4KPC9yYWRpYWxHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWdlIiB4MT0iLjE4IiB5MT0iLjE3IiB4Mj0iLjg5IiB5Mj0iMSI+CjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9Ii4zNCIgc3RvcC1jb2xvcj0iI2Y1ZmJmZiIvPjxzdG9wIG9mZnNldD0iLjY0IiBzdG9wLWNvbG9yPSIjYzhlMmZmIi8+PHN0b3Agb2Zmc2V0PSIuODUiIHN0b3AtY29sb3I9IiM5ZmM2ZjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3MTliZDkiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJyaWJib24iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMzc3IiB5MT0iNTY2IiB4Mj0iNjY2IiB5Mj0iNDEzIj4KPHN0b3Agc3RvcC1jb2xvcj0iI2E2Y2VmZiIvPjxzdG9wIG9mZnNldD0iLjMyIiBzdG9wLWNvbG9yPSIjZTZmNmZmIi8+PHN0b3Agb2Zmc2V0PSIuNjUiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiZmRjZmMiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJ0b3AiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNDg2IiB5MT0iNDQ1IiB4Mj0iNTI2IiB5Mj0iMjQxIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzUyN2NiOSIvPjxzdG9wIG9mZnNldD0iLjI2IiBzdG9wLWNvbG9yPSIjYTZjOGY2Ii8+PHN0b3Agb2Zmc2V0PSIuNjUiIHN0b3AtY29sb3I9IiNlZGY3ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJib3R0b20iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNTUxIiB5MT0iNTgxIiB4Mj0iNDkwIiB5Mj0iODA3Ij4KPHN0b3Agc3RvcC1jb2xvcj0iIzU3N2ZjNCIvPjxzdG9wIG9mZnNldD0iLjI4IiBzdG9wLWNvbG9yPSIjYjRkNWZiIi8+PHN0b3Agb2Zmc2V0PSIuNjEiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlM2Y0ZmYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJhcXVhIiB4MT0iMCIgeDI9IjEiIHkxPSIuOCIgeTI9Ii4xIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzIwN2FkNiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiM0M2MxZjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5YWY5ZmYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iLjIiIHgyPSIuOCIgeTE9IjAiIHkyPSIxIj4KPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjNiMyIvPjxzdG9wIG9mZnNldD0iLjMyIiBzdG9wLWNvbG9yPSIjZmZjYzY2Ii8+PHN0b3Agb2Zmc2V0PSIuNzQiIHN0b3AtY29sb3I9IiNmODlhMzQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkZjViMTIiLz4KPC9saW5lYXJHcmFkaWVudD4KPGZpbHRlciBpZD0iZHJvcCIgeD0iLTQ1JSIgeT0iLTQ1JSIgd2lkdGg9IjE5MCUiIGhlaWdodD0iMjEwJSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxNSIvPjwvZmlsdGVyPgo8ZmlsdGVyIGlkPSJzb2Z0IiB4PSItNDUlIiB5PSItNDUlIiB3aWR0aD0iMTkwJSIgaGVpZ2h0PSIyMTAlIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI2Ii8+PC9maWx0ZXI+CjxwYXRoIGlkPSJ0aWxlIiBkPSJNNTEyIDEwMCBDNjk0IDEwMCA3ODAgOTUgODQ3IDE1OSBDOTE3IDIyNiA5MjAgMzA3IDkyMCA1MTIgQzkyMCA3MTcgOTE3IDc5OCA4NDcgODY1IEM3ODAgOTI5IDY5NCA5MjQgNTEyIDkyNCBDMzMwIDkyNCAyNDQgOTI5IDE3NyA4NjUgQzEwNyA3OTggMTA0IDcxNyAxMDQgNTEyIEMxMDQgMzA3IDEwNyAyMjYgMTc3IDE1OSBDMjQ0IDk1IDMzMCAxMDAgNTEyIDEwMFoiLz4KPHBhdGggaWQ9InVwcGVyIiBkPSJNMjkwIDM2OSBDMzI5IDI1NSA0NzkgMjE4IDYxNSAyNTQgUTY4NyAyNzMgNzU2IDI1MCBMNzA1IDM4MCBRNjU0IDQwMCA1NzQgMzc1IEM0OTIgMzQ5IDQwNCAzNTcgMzg5IDQwMSBDMzgwIDQyNyA0MDcgNDUwIDQ1NyA0NjkgQzM0NSA0NTYgMjc4IDQzMiAyOTAgMzY5WiIvPgo8cGF0aCBpZD0ibG93ZXIiIGQ9Ik03MzQgNjU1IEM2OTUgNzY5IDU0NSA4MDYgNDA5IDc3MCBRMzM3IDc1MSAyNjggNzc0IEwzMTkgNjQ0IFEzNzAgNjI0IDQ1MCA2NDkgQzUzMiA2NzUgNjIwIDY2NyA2MzUgNjIzIEM2NDQgNTk3IDYxNyA1NzQgNTY3IDU1NSBDNjc5IDU2OCA3NDYgNTkyIDczNCA2NTVaIi8+CjxwYXRoIGlkPSJ0dXJuIiBkPSJNMjkwIDM2OSBDMzI2IDI2NCA0NTMgMjI5IDU0OCAyNDMgQzQyNCAyNDYgMzMzIDM1OSA0NjggNDExIEw2MzAgNDcwIEM3MjAgNTA0IDc3MCA1NTMgNzM0IDY1NSBDNjk4IDc2MCA1NzEgNzk1IDQ3NiA3ODEgQzYwMCA3NzggNjkxIDY2NSA1NTYgNjEzIEwzOTQgNTU0IEMzMDQgNTIwIDI1NCA0NzEgMjkwIDM2OVoiLz4KPC9kZWZzPgo8ZyBpZD0iY292ZXItcGxhdGUiPgo8dXNlIHhsaW5rOmhyZWY9IiN0aWxlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDE5KSIgZmlsdGVyPSJ1cmwoI2Ryb3ApIiBmaWxsPSIjMDQxNTM0IiBvcGFjaXR5PSIuMzQiLz4KPHVzZSB4bGluazpocmVmPSIjdGlsZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA4KSIgZmlsbD0idXJsKCNjYXNlKSIvPgo8dXNlIHhsaW5rOmhyZWY9IiN0aWxlIiBmaWxsPSJ1cmwoI2VkZ2UpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3RpbGUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYuMTQ0IDYuMTQ0KSBzY2FsZSguOTg4KSIgZmlsbD0idXJsKCNjb3ZlcikiLz4KPHVzZSB4bGluazpocmVmPSIjdGlsZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNi4xNDQgNi4xNDQpIHNjYWxlKC45ODgpIiBmaWxsPSJ1cmwoI3NreSkiLz4KPHVzZSB4bGluazpocmVmPSIjdGlsZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAuMjQgMTAuMjQpIHNjYWxlKC45OCkiIHN0cm9rZT0iI2EyY2VmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4xOCIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CjwvZz4KPGcgaWQ9ImVtYmxlbSI+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMjEpIiBvcGFjaXR5PSIuNiIgZmlsdGVyPSJ1cmwoI2Ryb3ApIiBmaWxsPSIjMDIxMzM0Ij4KPHVzZSB4bGluazpocmVmPSIjdXBwZXIiLz48dXNlIHhsaW5rOmhyZWY9IiNsb3dlciIvPjx1c2UgeGxpbms6aHJlZj0iI3R1cm4iLz4KPC9nPgo8ZyBpZD0ibGVhdmVzIj4KPHBhdGggZD0iTTM0MiA0MDAgQzM5MSAzMDMgNTAwIDMzNCA1OTQgMzY3IFE2NjMgMzkxIDc0MiAzMzEgTDcwOSA0MDggQzYxMSA0NjYgNDU5IDMyNCA0MDIgNDM3WiIgZmlsbD0idXJsKCNhcXVhKSIvPgo8cGF0aCBkPSJNNjgyIDYyNCBDNjMzIDcyMSA1MjQgNjkwIDQzMCA2NTcgUTM2MSA2MzMgMjgyIDY5MyBMMzE1IDYxNiBDNDEzIDU1OCA1NjUgNzAwIDYyMiA1ODdaIiBmaWxsPSJ1cmwoI2FxdWEpIi8+CjxwYXRoIGQ9Ik0zMzcgNDA4IEM0MjMgMjgxIDU2OCA0MTIgNzI1IDMyNyBMNzA3IDM5NCBDNjE1IDQzNiA0NjcgMzEzIDM5MyA0MjlaIiBmaWxsPSIjNTQ4NmNkIi8+CjxwYXRoIGQ9Ik02ODcgNjE2IEM2MDEgNzQzIDQ1NiA2MTIgMjk5IDY5NyBMMzE3IDYzMCBDNDA5IDU4OCA1NTcgNzExIDYzMSA1OTVaIiBmaWxsPSIjNTQ4NmNkIi8+CjwvZz4KPHVzZSB4bGluazpocmVmPSIjdXBwZXIiIGZpbGw9InVybCgjdG9wKSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNsb3dlciIgZmlsbD0idXJsKCNib3R0b20pIi8+CjxwYXRoIGQ9Ik0yOTEgMzY2IEMzMzAgMjU1IDQ3OSAyMTggNjE1IDI1NCBRNjg3IDI3MyA3NTYgMjUwIFE2ODkgMjgxIDYxMyAyNjEgQzQ4MyAyMjUgMzM1IDI2MSAyOTEgMzY2WiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNNzMzIDY1OCBDNjk0IDc2OSA1NDUgODA2IDQwOSA3NzAgUTMzNyA3NTEgMjY4IDc3NCBRMzM1IDc0MyA0MTEgNzYzIEM1NDEgNzk5IDY4OSA3NjMgNzMzIDY1OFoiIGZpbGw9IiNiMmRjZmYiLz4KPGcgaWQ9ImJvb2ttYXJrIj4KPHBhdGggZD0iTTYxNCAyNTQgUTY0NCAyNjIgNjczIDI2MiBMNjc0IDQ0NSBMNjQ0IDQxNiBMNjE0IDQzN1oiIGZpbGw9IiMwNjI3NjYiIG9wYWNpdHk9Ii4zNSIgZmlsdGVyPSJ1cmwoI3NvZnQpIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2IDgpIi8+CjxwYXRoIGQ9Ik02MTAgMjUzIFE2NDAgMjYxIDY3MCAyNjIgTDY3MCA0NDggTDY0MCA0MjAgTDYxMCA0MzlaIiBmaWxsPSJ1cmwoI2dvbGQpIi8+CjxwYXRoIGQ9Ik02MTAgMjUzIFE2NDAgMjYxIDY3MCAyNjIgTDY3MCAyNjYgUTY0MiAyNjUgNjEwIDI1N1oiIGZpbGw9IiNmZmYxYWEiLz4KPC9nPgo8dXNlIHhsaW5rOmhyZWY9IiN0dXJuIiBmaWxsPSJ1cmwoI3JpYmJvbikiLz4KPHBhdGggZD0iTTI4NiAzODUgQzI5OSA0NTQgMzYyIDQ3MyA0NzUgNTExIEw2MjAgNTY0IEM2NjYgNTgxIDY5MCA2MTUgNjc4IDY1NiBDNjg0IDYwNiA2MzMgNTgzIDU5MCA1NjcgTDM5MyA0OTYgQzMxMiA0NjYgMjg2IDQyOCAyODYgMzg1WiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE2Ii8+CjxwYXRoIGQ9Ik0zOTAgMzE2IEMzODUgMzU0IDQwNCAzODYgNDY4IDQxMSBMNjMwIDQ3MCBDNzAyIDQ5NyA3NDYgNTM2IDc0NSA2MDUgQzc0MCA1NDAgNjk2IDUwNSA2MjcgNDc4IEw0NjUgNDE5IEM0MTQgNDAwIDM3OSAzNjQgMzkwIDMxNloiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44Ii8+CjwvZz48L3N2Zz4='
+const cover='<svg class="cover" viewBox="0 0 70 96" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cv" x2=".7" y2="1"><stop stop-color="#36629c"/><stop offset="1" stop-color="#112d54"/></linearGradient></defs><rect width="70" height="96" fill="url(#cv)"/><path stroke="#b9d8fe" d="M5 0v96" opacity=".4"/><g stroke="#8ab2d6" fill="none" stroke-width=".55"><circle cx="39" cy="43" r="24"/><circle cx="39" cy="43" r="21"/><path d="M12 43h52M39 15v54M9 74q18-6 30 0t31-1m-61 5q18-6 30 0t31-1m-61 5q18-6 30 0t31-1"/></g><path fill="#f7da98" d="M51 21a17 17 0 1 0 5 29 19 19 0 0 1-5-29"/><path stroke="#fceab9" stroke-width="1.8" d="M39 28v15l12 8"/><circle cx="39" cy="43" r="2" fill="#fceab9"/></svg>'
+const titles=['潮汐表','后来的人','旧邮筒','没有指针的房间','潮水退去以后','第二封信','换表人','钟楼里的灯','一封迟到的信','无名来客','渡口的背影','逆时钟铺']
+const text12='林安在雾里走了两趟，第三次经过那扇门，才看见檐下的招牌。\n\n逆时钟铺。\n\n玻璃后面挂了大大小小几十只钟。所有的秒针都在往回走，只有靠窗的那只怀表，安静地停在四点十七分。\n\n他推门进去。铜铃响了一声，柜台后的人没有抬头。\n\n“修表，还是取表？”\n\n“我来找个人。”\n\n老人把放大镜摘下来，眯着眼睛看他。那目光很慢，像是从一叠褪了色的旧照片里，一张一张地找。\n\n“你们这儿，七年前是不是来过一个姑娘？”\n\n窗外有船鸣笛。雾顺着门缝钻进来，在他鞋面上凝成细小的水珠。\n\n老人伸手，替他把衣领上那一点水抹掉了。'
+const pages=['第一班渡船靠岸时，钟楼敲了四下。林安在码头的长椅上捡到一张潮汐表，背面写着他妹妹的名字。','离家七年的人，在这个小城居然还有一把钥匙。','林澈寄出的第一封信没有写地址。镇上的邮差还是把它放进了林家的旧邮筒。','楼梯的第七级会响。她总是跨过那一级。','退潮后，堤岸下露出一只缀着贝壳的布鞋。','第二封信，落款是明天。','钟匠说，谁要是想拿回失去的时间，就得先留下点什么。','钟楼里的灯一夜没有熄灭。老人把钥匙寄给了林安。','直到那天下午，林安才拿到妹妹的信。\n\n“哥哥，千万别去钟铺取那只表。”','那位无名来客把一只银壳怀表放在柜台上。','七年前的黄昏，林安最后一次见到妹妹林澈。她回头的那一瞬，渡口的钟停在四点十七分。',text12]
+const options=['老人从柜台下摸出一张收据。纸已经发黄，墨水却还泛着潮气。','“你妹妹说，你总会来的。”','他翻到背面。那儿只写着一个日期，正好是今天。']
+const other=['老人没有回答。他把那只停了七年的怀表翻过来，拇指轻轻擦了擦表盖。','“你小时候，也这样站在门口。”','林安后退了一步。隔着玻璃，那一排倒走的钟忽然齐齐停了。']
+const ideas=['先让收据说话。七年前留下的纸，背面却写着今天的日期。','让钟匠记得林安小时候站在门口的样子，却想不起昨天卖给谁一只表。']
+const initial=()=>({chapters:titles.map((t,i)=>({title:t,text:pages[i]})),ch:11,view:'desk',chat:innerWidth>860,wide:false,menu:innerWidth>=1100,refs:[],messages:[],history:[],draft:'',recipient:'本机样板',font:19,node:0,trial:false,tab:0,ver:0,variants:[options,other],notes:[],last:'desk',sub:'all',privateText:'',caret:0,scroll:0})
+const storeKey='storyos-r49-sample.v3'
+let state=initial()
+try{Object.assign(state,JSON.parse(localStorage.getItem(storeKey)||'{}'))}catch{}
+let tempFiles=[]
+const pendingFiles=new Map()
+state.threads??=[{seed:true}]
+state.active??=0
+function storeThread(){
+ Object.assign(state.threads[state.active],{messages:state.messages,draft:state.draft,refs:state.refs})
+}
+function switchThread(i){
+ storeThread()
+ pendingFiles.set(state.active,tempFiles)
+ if(i===state.threads.length)state.threads.push({messages:[],draft:'',refs:[]})
+ state.active=i
+ const {messages,draft,refs}=state.threads[i]
+ Object.assign(state,{messages,draft,refs})
+ tempFiles=pendingFiles.get(i)||[]
+ draw();$('#prompt').focus()
+}
+function threadTitle(t,i){
+ return t.seed?'钟匠与林安的初遇':(t.messages[0]?.text.replace(/^〔.*?〕\n/,'')||t.draft.trim()||'新对话 '+(i+1)).slice(0,24)
+}
+let point=null, selected=null, pos=null,zoom=1,pan=[0,0],toastId
+const chapter=()=>state.chapters[state.ch]
+const targetChapter=()=>state.chapters[11]
+function remember(){storeThread();try{localStorage.setItem(storeKey,JSON.stringify({...state,privateText:'',...(proposal?{node:proposal.node,sub:proposal.sub,chat:proposal.chat,wide:proposal.wide}:{})}));return true}catch{return false}}
+function toast(t){clearTimeout(toastId);$('#toast').textContent=t;$('#toast').hidden=false;toastId=setTimeout(()=>$('#toast').hidden=true,2200)}
+function modal(t,s){$('#toast').hidden=true;$('#dlg').innerHTML='<div class="flex"><h2 class="grow">'+H(t)+'</h2>'+btn('dismiss','','close','','关闭')+'</div><div class="dialogbody">'+s+'</div>';if(!$('#dlg').open)$('#dlg').showModal()}
+function close(){if($('#dlg').open)$('#dlg').close()}
+function saveScroll(){const el=$('#scroll');if(el&&state.view==='desk')state.scroll=el.scrollTop}
+function draw(){
+ const v=state.view
+ $('#header').innerHTML='<div class="brand"><img src="'+logo+'" alt=""><span>StoryOS</span></div><i class="sep"></i>'+btn('book','雾港来信','chev','book')+'<div class="tabs flex">'+[['desk','书稿','book'],['world','世界','world'],['library','资料','files']].map(([k,n,i])=>btn(k,n,i,!state.wide&&((v==='compare'?'desk':v)===k)?'on':'')).join('')+'</div><div class="grow"></div><div class="tools">'+btn('intro','交互样板','','sampleTag')+btn('focus','','focus',state.focus?'soft':'',state.focus?'退出专注':'专注写作')+'<i class="sep"></i>'+btn('chat','对话','chat',state.chat?'soft':'')+btn('more','','more','','更多')+'</div>'
+ $('#workspace').className=state.wide?'chatwide':''
+ $('#nav').hidden=v!=='desk'||!state.menu
+ $('#nav').className=state.menu?'open':''
+ $('#nav').innerHTML='<div class="volume flex">'+cover+'<div><div class="volname">雾港来信</div><small>长篇小说 · '+state.chapters.length+' 章</small></div></div><div class="flex navlabel"><strong class="grow">目录</strong>'+btn('new','','plus','','添加一章')+'</div>'+state.chapters.map((c,i)=>(i===0||i===6?'<div class="group">'+icon('chev')+(i?'第二卷　雾中人':'第一卷　退潮')+'</div>':'')+'<button class="chapter '+(i===state.ch?'active':'')+'" data-act="ch-'+i+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span>'+H(c.title)+(i===state.ch?icon('pen'):'')+'</button>').join('')+'<div class="scrollshadow"></div><div class="navbottom">'+btn('history','修改记录','history')+'</div>'
+ $('#stage').dataset.view=v
+ $('#chat').hidden=!state.chat
+ $('#pop').hidden=true;$('#pick').hidden=true
+ if(v==='desk')desk()
+ if(v==='compare')compare()
+ if(v==='world')world()
+ if(v==='library')library()
+ if(state.chat)chat()
+ remember()
+}
+function desk(){
+ const c=chapter()
+ $('#stage').innerHTML='<div class="head">'+btn('nav','','side','','显示或隐藏目录')+(state.fromMap?btn('world','回到关系','back','soft'):'')+'<span class="minor">'+(state.ch<6?'第一卷　退潮':'第二卷　雾中人')+'</span><div class="grow"></div>'+btn('compare',state.ch===11?'两版试写':'第 12 章试稿','stack','line')+btn('undo','','undo','','撤销采用')+btn('type','Aa','','','调整字号')+'</div><div class="scroller" id="scroll"><div class="manuscript"><div class="folio">第 '+(state.ch+1)+' 章</div><h1>'+H(c.title)+'</h1><div id="pageText" spellcheck="false" role="textbox" aria-multiline="true" aria-label="正文" contenteditable="plaintext-only"></div></div></div><div class="foot"><span id="saveLabel"><i class="dot"></i>本机样板</span><div class="grow"></div><span id="count"></span><span class="minor">·</span>'+btn('history','修改记录','history')+'</div>'
+ const page=$('#pageText')
+ page.textContent=c.text
+ document.documentElement.style.setProperty('--size',state.font+'px')
+ count()
+ $('#scroll').scrollTop=state.scroll
+ $('#scroll').onscroll=()=>{saveScroll();remember()}
+ page.oninput=()=>{c.text=page.innerText;count();$('#saveLabel').textContent=remember()?'已保存在本机':'仅当前窗口';track()}
+
+ page.addEventListener('keyup',track)
+ page.addEventListener('mouseup',track)
+ function track(){const sel=getSelection();if(!sel.rangeCount||!page.contains(sel.anchorNode))return;const range=sel.getRangeAt(0).cloneRange();range.selectNodeContents(page);range.setEnd(sel.anchorNode,sel.anchorOffset);state.caret=range.toString().length;remember()}
+ const active=$('.chapter.active');if(active&&active.getBoundingClientRect().bottom>innerHeight-44)active.scrollIntoView({block:'nearest'})
+}
+function count(){$('#count').textContent=chapter().text.replace(/\s/g,'').length.toLocaleString()+' 字'}
+function keep(t,label){if(!t)return;state.refs=state.refs.filter(r=>r.text!==t);state.refs.push({text:t,label});state.chat=true;draw();$('#prompt').focus()}
+function chat(){
+ const thread=state.threads[state.active]
+ const seed='<div class="user">钟匠第一次见到林安，怎么让读者觉得他们早就认识？</div><div class="message"><div class="avatar">'+icon('spark')+'StoryOS</div><p class="assistant">可以把破绽藏在一个习惯里。给你两种写法。</p>'+ideas.map((t,i)=>'<div class="idea '+(i?'chosen':'')+'"><b>'+(i?'二　过分熟悉的动作':'一　时间错位的收据')+'</b><p class="assistant">'+t+'</p>'+btn('idea-'+i,'只带这个想法','cliptext','action')+'</div>').join('')+'</div>'
+ const welcome='<div class="welcome">'+icon('spark')+'<h2>从哪儿聊起？</h2><p>可以从一句话开始，也可以拖入材料。</p><small>新对话 · 仅带入你选的内容</small></div>'
+ $('#chat').innerHTML='<div class="head">'+btn('threads',threadTitle(thread,state.active),'history','threadTitle','切换对话 · '+threadTitle(thread,state.active))+btn('newChat','新对话','plus','raise')+btn('wide','',state.wide?'back':'expand','',state.wide?'返回工作区':'展开对话')+btn('hideChat','','close','','收起对话')+'</div><div class="scroller chatlog" id="log">'+(thread.seed?seed:!state.messages.length?welcome:'')+state.messages.map(m=>m.user?'<div class="user">'+H(m.text)+'</div>':'<div class="message"><div class="avatar">'+icon('spark')+'StoryOS</div><p class="assistant">'+H(m.text)+'</p>'+(m.drafts?btn('compare','打开两版','stack','action'):'')+'</div>').join('')+'</div><div class="composer"><div id="chips" class="chips"></div><textarea id="prompt" aria-label="对话输入" placeholder="'+(state.view==='world'?'聊聊故事，或说说画布怎么排……':'聊聊想法，或交给我试写……')+'"></textarea><div class="flex">'+btn('attach','','plus','line','添加参考文件')+btn('service',state.recipient,'chev','small','本次接收方')+'<span class="grow"></span>'+btn('send','','up','primary','发送')+'</div></div><input type="hidden">'
+ chips()
+ const inp=$('#prompt');inp.value=state.draft
+ inp.oninput=()=>{state.draft=inp.value;remember()}
+ inp.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();act('send')}}
+ if(state.messages.length)$('#log').scrollTop=$('#log').scrollHeight
+}
+function chips(){$('#chips').innerHTML=state.refs.map((r,i)=>'<div class="chip" title="'+H(r.text)+'">'+btn('see-'+i,r.label,'cliptext','small blue')+btn('remove-'+i,'','close','','去掉引用')+'</div>').join('')+tempFiles.map((f,i)=>'<div class="chip">'+btn('file-'+i,f.name.slice(0,19),'file','small blue')+btn('drop-'+i,'','close','','移除附件')+'</div>').join('')+(state.refs.some(r=>r.label.includes('想法'))?btn('generate','按想法试写两版','arrow','action'):'')}
+function compare(){
+ $('#stage').innerHTML='<div class="head">'+btn('desk','回到书稿','back')+'<i class="sep"></i>第 12 章　'+H(targetChapter().title)+'<div class="grow"></div>'+btn('undo','','undo','','撤销采用')+'</div><div class="scroller"><div class="compare"><div class="flex comparebar"><h2>两版试写</h2><span class="small">选一句，看看放回原文的效果</span><span class="grow"></span><div class="tabs">'+btn('tab-0','第一版','',state.tab?'':'on')+btn('tab-1','第二版','',state.tab?'on':'')+'</div></div><div class="comparegrid">'+state.variants.map((arr,i)=>'<article class="draft '+(i===state.tab?'shown':'')+'"><div class="eyebrow">0'+(i+1)+'　/　'+(i?'动作':'物件')+'</div><h2>'+(i?'一句熟悉的问候':'七年前的收据')+'</h2><div class="prose">'+arr.map((s,k)=>'<button data-act="pick-'+i+'-'+k+'">'+H(s)+'</button>').join('\n\n')+'</div><div class="row">'+btn('edit-'+i,'接手改写','pen','line')+btn('talk-'+i,'聊这版','chat')+'</div></article>').join('')+'</div></div></div>'
+}
+function library(){
+ $('#stage').innerHTML='<div class="head">'+btn('desk','回书稿','back')+'</div><div class="scroller"><div class="materials"><h2>资料与想法</h2><p class="small">选择一条，带到下一条消息。</p>'+[...state.notes,...ideas,'每卖掉一只表，钟匠就会忘记一位客人。'].map((t,i)=>'<div class="material">'+icon('bookmark')+'<div class="grow"><strong>'+(i<state.notes.length?'摘记':'创作想法')+'</strong><p>'+H(t)+'</p></div>'+btn('note-'+i,'引用','plus','line')+'</div>').join('')+'</div></div>'
+}
+const nodes=[
+ ['林安','人物',430,295,'他推门进去。铜铃响了一声，柜台后的人没有抬头。',11,'寻找失踪七年的妹妹。第一次走进钟铺，却被当成了熟客。'],
+ ['钟匠','人物',682,202,'老人伸手，替他把衣领上那一点水抹掉了。',11,'他对林安格外熟悉，记忆却有些错位。'],
+ ['林澈','人物',190,175,'七年前的黄昏，林安最后一次见到妹妹林澈。',10,'林安的妹妹。她早知道那只怀表的下落。'],
+ ['银壳怀表','物件',438,91,'只有靠窗的那只怀表，安静地停在四点十七分。',11,'表针和渡口大钟停在同一分钟。'],
+ ['逆时钟铺','地点',655,439,'逆时钟铺。',11,'檐下藏着招牌，玻璃后面的钟都在倒走。'],
+ ['迟到的信','线索',190,398,'“哥哥，千万别去钟铺取那只表。”',8,'妹妹留下的警告。'],
+ ['雾港渡口','地点',389,514,'渡口的钟停在四点十七分。',10,'七年前兄妹最后一次见面的地方。']
+]
+const links=[[0,1,'似曾相识'],[0,2,'兄妹'],[0,4,'到访'],[0,5,'收到'],[1,4,'看守'],[1,3,'保管'],[2,3,'留下'],[2,5,'寄出'],[5,6,'寄自'],[4,6,'临近']]
+const colors={人物:'#19486b',地点:'#177a79',物件:'#996126',线索:'#62599b'}
+const symbol={
+ 人物:'M17 20c0-6-10-6-10 0M5 20a7 6 0 0 1 14 0ZM8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0',
+ 地点:'M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13M9 9a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+ 物件:'M4 14a8 8 0 1 0 16 0 8 8 0 1 0-16 0M12 9v5l3 2M10 2h4m-2 0v4m6 2 2-2',
+ 线索:'M2 5h20v14H2ZM2 6l10 8L22 6'
+}
+const defaults=()=>({mode:'关系图',xy:[[430,305],[720,305],[140,112],[720,112],[720,498],[140,305],[140,498]]})
+state.layout??=defaults()
+state.layouts??=[]
+let proposal=null
+const layout=()=>proposal?.next||state.layout
+const timeline=()=>layout().mode==='章节轴'
+const defs=`<defs>
+ <filter id="shade" x="-80%" y="-80%" width="260%" height="260%">
+ <feDropShadow dx="-5" dy="-6" stdDeviation="5" flood-color="white" flood-opacity=".97"/>
+ <feDropShadow dx="4" dy="9" stdDeviation="7" flood-color="#223552" flood-opacity=".24"/></filter>
+ <linearGradient id="milk" x2=".8" y2=".9"><stop stop-color="#fff"/><stop offset=".6" stop-color="#f1f5fa"/><stop offset="1" stop-color="#dce4ed"/></linearGradient>
+ <linearGradient id="rim" x2=".4" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#c0ccd8"/></linearGradient>
+ <linearGradient id="azure" x2="1" y2=".4"><stop stop-color="#4ecaca"/><stop offset=".58" stop-color="#187994"/><stop offset="1" stop-color="#163152"/></linearGradient>
+ <radialGradient id="well" cx=".58" cy=".63" r=".65"><stop stop-color="white"/><stop offset=".76" stop-color="#f6f9fc"/><stop offset=".9" stop-color="#e0e7ee"/><stop offset="1" stop-color="#bac6d3"/></radialGradient>
+ </defs>`
+const ticks=Array.from({length:120},(_,i)=>`<path transform="rotate(${i*3})" d="M0 -92v${i%5?3:8}" stroke="${i%5?'#9fafc2':'#4d758b'}" stroke-width=".85"/>`).join('')
+const dial=`<g fill="none"><circle r="97" stroke="#b4c6d4" stroke-width=".7" stroke-dasharray="67 9 84 20 60 38"/>${ticks}
+ <circle r="78" stroke="url(#rim)" stroke-width="7"/><circle r="78" stroke="url(#azure)" stroke-width="5" stroke-dasharray="83 5 18 9 47 42 24 17" transform="rotate(-80)"/>
+ <circle r="71" stroke="white" stroke-width="2" fill="url(#well)"/></g>`
+const hex='M-4 -54Q0 -56 4 -54L45 -30Q49 -28 49 -23V23Q49 28 45 30L4 54Q0 56 -4 54L-45 30Q-49 28 -49 23V-23Q-49 -28 -45 -30Z'
+function object(i){
+ const [name,kind]=nodes[i],focus=i===state.node,c=colors[kind],big=focus&&!timeline()
+ const shape=big?dial:timeline()?'<rect x="-79" y="-28" width="158" height="56" rx="28" fill="url(#milk)" stroke="white"/>':
+ `<path d="${hex}" fill="url(#rim)" transform="translate(0 3)"/><path d="${hex}" fill="url(#milk)" stroke="white" stroke-width="2"/><path d="${hex}" transform="scale(.91)" fill="none" stroke="${c}" stroke-opacity=".24"/>`
+ return `<g transform="translate(${layout().xy[i]})" class="node" role="button" tabindex="0" aria-label="${name}" aria-pressed="${focus}" data-act="node-${i}"><title>${name} · 拖动调整，点选查看，方向键微调</title>
+ <g filter="url(#shade)">${shape}</g>
+ <g stroke="${c}" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" transform="translate(${timeline()?'-61 -12':big?'-12 -38':'-12 -29'})"><path d="${symbol[kind]}"/></g>
+ <text text-anchor="middle" font-size="${big?23:16}" font-weight="650" fill="#193753" x="${timeline()?12:0}" y="${timeline()?6:big?13:17}">${name}</text>
+ ${big?`<text y="39" text-anchor="middle" font-size="12" fill="${c}">${kind}　·　${links.filter(([a,b])=>a===i||b===i).length} 条关联</text>`:''}</g>`
+}
+function dots(x,y,c,r=3){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`}
+const order=[5,2,6,0,1,3,4]
+function wires(shown){
+ const xy=layout().xy
+ if(timeline())return '<path stroke="#93a6b9" d="M430 24v558m-5-6 5 7 5-7"/>'+order.map((i,j)=>{
+ if(!shown.has(i))return ''
+ const [x,y]=xy[i],level=56+83*j,c=colors[nodes[i][1]]
+ return `<g class="edge"><path d="M430 ${level}H${(430+x)/2}V${y}H${x}" fill="none" stroke="${c}"/><circle cx="430" cy="${level}" r="11" fill="#f6f9fc" stroke="${c}"/>${dots(430,level,c,5)}<text x="${430+(x>430?-58:58)}" y="${level+5}">第 ${nodes[i][5]+1} 章</text></g>`
+ }).join('')
+ return links.map(([a,b,label],idx)=>{
+ if(!shown.has(a)||!shown.has(b))return ''
+ const [x,y]=xy[a],[u,v]=xy[b],dx=u-x,dy=v-y,sx=Math.sign(dx),sy=Math.sign(dy)
+ const active=a===state.node||b===state.node,trial=idx===0&&state.trial
+ const c=trial?'#b96c14':active?'#216a83':'#7b91a6'
+ const reach=i=>i===state.node?104:57
+ const len=Math.hypot(dx,dy)||1
+ let start=[x+dx/len*reach(a),y+dy/len*reach(a)],end=[u-dx/len*reach(b),v-dy/len*reach(b)]
+ let mid='',tx=(start[0]+end[0])/2,ty=(start[1]+end[1])/2
+ if(Math.abs(dx)>225&&Math.abs(dy)>95){
+  const from=a===state.node||b!==state.node
+  const corner=from?[u-sx*(Math.abs(dx)*.32),v]:[x+sx*(Math.abs(dx)*.32),y]
+  const r=Math.hypot(dx*.68,dy)
+  if(from){start=[x+dx*.68/r*reach(a),y+dy/r*reach(a)];end=[u-sx*reach(b),v]}
+  else{start=[x+sx*reach(a),y];end=[u-dx*.68/r*reach(b),v-dy/r*reach(b)]}
+  mid=' L'+corner
+  const pair=from?start:end;tx=(pair[0]+corner[0])/2;ty=(pair[1]+corner[1])/2
+ }
+ return `<g class="edge"><path d="M${start}${mid} L${end}" stroke="${c}" fill="none" stroke-width="${active?1.45:1}" ${idx===0?'stroke-dasharray="5 5"':''}/>${dots(...start,c)}${dots(...end,c)}<text x="${tx}" y="${ty+5}" style="fill:${active?c:'#50647a'}">${trial?'儿时相识':label}</text></g>`
+ }).join('')
+}
+function world(){
+ const n=state.node,[name,kind,,,quote,index,desc]=nodes[n]
+ const shown=new Set(nodes.map((_,i)=>i))
+ if(state.sub==='local'){shown.clear();shown.add(n);links.filter(([a,b])=>a===n||b===n).forEach(([a,b])=>{shown.add(a);shown.add(b)})}
+ if(state.sub==='change'){shown.clear();[0,1,4].forEach(i=>shown.add(i))}
+ const bar=proposal?`<strong>预览 · ${layout().mode}</strong><span class="grow"></span>${btn('cancelMap','取消')+btn('applyMap','用这个布局','check','primary')}`:
+ `<strong>人物与线索</strong><div class="mapfilters flex">${[['all','全书'],['local','只看关联'],['change','本章变化']].map(([k,t])=>btn(k,t,'',state.sub===k?'soft':'')).join('')}</div><span class="grow"></span>${btn('arrange','换个画法','spark','raise')}`
+ $('#stage').innerHTML=`<div class="head maphead">${bar}</div><div class="mapstage"><div class="map"><div class="maplegend">${timeline()?'原文出处 · 按章节排列':Object.entries(colors).map(([k,c])=>'<span><i class="key" style="background:'+c+'"></i>'+k+'</span>').join('')}</div>
+ <svg class="canvas" viewBox="0 0 860 610" aria-label="人物与线索，可拖动节点和空白处">${defs}<g id="network"><g id="wires">${wires(shown)}</g>${[...shown].map(object).join('')}</g></svg>
+ <div class="maptools">${btn('smaller','','minus','','缩小')}<small id="zoom"></small>${btn('larger','','plus','','放大')+btn('center','','focus','','适合画布')+btn('undoMap','','undo','','撤销上次布局')+btn('restoreMap','','history','','恢复初始布局')}</div>
+ <small class="maphint">拖动节点调整位置　·　拖动空白处平移　·　滚轮缩放</small></div>`+'<div class="mapinfo"><div class="eyebrow" style="color:'+colors[kind]+'">'+kind+'　/　雾港来信</div><h2>'+name+'</h2><p>'+desc+'</p><div class="row">'+btn('askNode','聊聊'+name,'chat','soft')+'</div><hr><strong>第 '+(index+1)+' 章 · '+H(state.chapters[index].title)+'</strong><q>'+quote+'</q>'+btn('jump','去原文','arrow','line')+'<hr><div class="eyebrow">'+(state.trial?'试改中 · 正文未变':'第 12 章 · 关系变化')+'</div><h3 style="margin:12px 0 6px">林安 与 钟匠</h3><p>'+(state.trial?'儿时相识，重逢时只有一人还记得。':'初次相见 → 似曾相识')+'</p><div class="row">'+(state.trial?btn('infer','看看会怎样','spark','primary')+btn('trial','撤回试改','undo'):btn('trial','试试让他们儿时相识','pen','line'))+'</div></div></div>'
+
+ move()
+ const svg=$('.canvas'),net=$('#network')
+ let drag
+ const point=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+ const repaint=(el,i)=>{el.setAttribute('transform','translate('+layout().xy[i]+')');$('#wires').innerHTML=wires(shown)}
+ svg.onpointerdown=e=>{
+  if(e.button!==0||drag)return
+  const el=e.target.closest('.node'),i=el?Number(el.dataset.act.slice(5)):null
+  drag={id:e.pointerId,el,i,start:point(e),x:e.clientX,y:e.clientY,base:el?[...layout().xy[i]]:[...pan]}
+  svg.setPointerCapture(e.pointerId)
+ }
+ svg.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const {start,base,el,i}=drag,p=point(e)
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4)return
+  if(!drag.moved){drag.moved=true;drag.before=structuredClone(layout());svg.classList.add('moving')}
+  if(el){layout().xy[i]=[base[0]+(p.x-start.x)/zoom,base[1]+(p.y-start.y)/zoom];repaint(el,i)}
+  else{pan=[base[0]+p.x-start.x,base[1]+p.y-start.y];move()}
+ }
+ svg.onpointerup=svg.onpointercancel=svg.onlostpointercapture=e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const {moved,el,i,before,base}=drag;drag=null;svg.classList.remove('moving')
+  if(!moved&&el&&e.type==='pointerup'){act('node-'+i);return}
+  if(!moved)return
+  if(e.type!=='pointerup'){if(el){layout().xy[i]=base;repaint(el,i)}else{pan=base;move()}}
+  else if(el&&!proposal){saveLayout(before);remember()}
+ }
+ svg.onwheel=e=>{
+  e.preventDefault();if(drag)return
+  const {x,y}=point(e),old=zoom
+  zoom=Math.max(.25,Math.min(4,zoom*Math.exp(-e.deltaY*.0018)))
+  pan=[x-430-(x-430-pan[0])*zoom/old,y-305-(y-305-pan[1])*zoom/old];move()
+ }
+ svg.onkeydown=e=>{
+  const el=e.target.closest('.node');if(!el)return
+  if([' ','Enter'].includes(e.key)){e.preventDefault();act(el.dataset.act);$('[data-act="'+el.dataset.act+'"]').focus();return}
+  const delta={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]
+  if(delta){e.preventDefault();if(!proposal&&!e.repeat)saveLayout(structuredClone(layout()))
+   const i=+el.dataset.act.slice(5);layout().xy[i]=layout().xy[i].map((v,j)=>v+delta[j]*(e.shiftKey?20:5));repaint(el,i);remember()}
+ }
+}
+function saveLayout(previous){state.layouts.push(previous);if(state.layouts.length>25)state.layouts.shift()}
+function fit(){
+ const b=$('#network').getBBox()
+ zoom=Math.min(1,820/(b.width+40),570/(b.height+40))
+ pan=[(430-b.x-b.width/2)*zoom,(305-b.y-b.height/2)*zoom];move()
+}
+function arrange(){
+ modal('让助手换个画法','<p>只调整画布。可拖动微调，满意再保留。</p><form id="request"><input aria-label="描述画法" id="direction" placeholder="比如，把林澈放在中间"><button class="primary">预览</button></form><small>离线样板 · 以下为预置画法</small>'+btn('example-0','围绕'+nodes[state.node][0]+'展开','world','choice')+btn('example-1','按章节排列原文出处','clock','choice')+btn('example-2','把人物和线索分列','side','choice'))
+ $('#request').onsubmit=e=>{e.preventDefault();suggest($('#direction').value)}
+ $('#direction').focus()
+}
+function suggest(t,fromChat=false){
+ const next=defaults(),who=nodes.findIndex(n=>t.includes(n[0]))
+ let focus=who<0?state.node:who
+ if(/章节|时间|章序|顺序|时间线/.test(t)){
+  next.mode='章节轴';order.forEach((i,j)=>next.xy[i]=[430+(j%2?185:-185),56+j*83])
+ }else if(/分组|分列|分开|分类/.test(t)){
+  next.mode='分类分列';next.xy=[[160,305],[160,500],[160,110],[680,90],[680,510],[680,230],[680,370]]
+ }else if(/中心|中间|围绕|居中|放中|为主/.test(t)){
+  next.mode='围绕'+nodes[focus][0];[next.xy[focus],next.xy[0]]=[next.xy[0],next.xy[focus]]
+ }else{if(!$('#dlg').open)arrange();$('#direction').value=t;$('#direction').setCustomValidity('样板可预览居中、按章节和分类分列');$('#direction').oninput=e=>e.target.setCustomValidity('');$('#direction').reportValidity();return}
+ close()
+ if(!proposal)proposal={pan,zoom,node:state.node,sub:state.sub,chat:state.chat,wide:state.wide}
+ proposal.next=next
+ if(fromChat){
+  state.messages.push({user:true,text:t},{text:'已打开「'+next.mode+'」布局预览。仅演示画法，未修改原文或关系。'})
+  state.draft=''
+ }
+ state.node=focus;state.sub='all';state.wide=state.chat=false;pan=[0,0];zoom=1;draw()
+}
+function endPreview(apply){
+ if(!proposal)return
+ if(apply){saveLayout(state.layout);state.layout=proposal.next}
+ else{pan=proposal.pan;zoom=proposal.zoom;state.node=proposal.node;state.sub=proposal.sub}
+ state.chat=proposal.chat;state.wide=proposal.wide;proposal=null
+}
+function move(){
+ $('#network').setAttribute('transform','translate('+(430+pan[0])+' '+(305+pan[1])+') scale('+zoom+') translate(-430 -305)')
+ $('#zoom').textContent=Math.round(zoom*100)+'%'
+}
+function go(v){endPreview(false);if(v==='world')state.fromMap=false;saveScroll();if(state.view==='desk'&&v!=='desk')state.lastChat=state.chat;state.view=v;state.wide=false;state.chat=v==='desk'&&innerWidth>860&&(state.lastChat??state.chat);selected=null;draw()}
+function pick(i,k){
+ const s=state.variants[i][k]
+ selected={i,k,s}
+ state.tab=i
+ document.querySelectorAll('.picked').forEach(x=>x.classList.remove('picked'))
+ $('[data-act="pick-'+i+'-'+k+'"]').classList.add('picked')
+ const f=$('#pick');f.hidden=false;f.innerHTML='<div class="row"><span class="floatText">'+H(s)+'</span>'+btn('draftAsk','聊这句','chat')+btn('preview','放回原文','arrow','primary')+btn('unpick','','close','','取消选句')+'</div>'
+}
+function preview(){
+ const t=targetChapter().text
+ const parts=t.split('\n\n'),last=parts.pop()||''
+ const idx=state.ch===11&&state.caret>0&&state.caret<=t.length?state.caret:t.length
+ const mid=idx!==t.length
+ const variants=[[t+(t?'\n\n':'')+selected.s,'段末追加'],[t.slice(0,t.length-last.length)+selected.s,'替换末段'],[t.slice(0,idx)+selected.s+t.slice(idx),'上次光标处插入']]
+ const sel=Number(pos)||0
+ const html=sel===0?H(last)+'<br><ins>'+H(selected.s)+'</ins>':sel===1?'<del>'+H(last)+'</del><br><ins>'+H(selected.s)+'</ins>':H(t.slice(Math.max(0,idx-30),idx))+'<ins>'+H(selected.s)+'</ins>'+H(t.slice(idx,idx+30))
+ point={ch:11,before:t,after:variants[sel][0],where:variants[sel][1]}
+ modal('放入第 12 章 · '+targetChapter().title,'<div class="row">'+variants.map((item,i)=>i===2&&!mid?'':btn('place-'+i,item[1],'',sel===i?'soft':'')).join('')+'</div><div class="prose" style="margin-top:18px">'+html+'</div><p class="hint">绿色为新增，划线为移除。确认后仍可撤销。</p><div class="row"><div class="grow"></div>'+btn('dismiss','取消')+btn('confirm','确认采用','check','primary')+'</div>')
+}
+function record(label){
+ state.history.unshift({ch:state.ch,text:chapter().text,label});state.history.length=Math.min(20,state.history.length)
+}
+function undo(){
+ const log=state.history
+ if(!log.length){toast('暂无可撤销的采用或恢复');return}
+ const item=log[0]
+ if(item.after!==state.chapters[item.ch].text){modal('保留后来的手改','当前正文已有新的修改。你可以先查看旧稿，再决定是否恢复。<br>'+btn('history','查看记录','history','soft'));return}
+ log.shift();state.ch=item.ch;chapter().text=item.text;state.scroll=0;state.view='desk';state.wide=false;draw();toast('已撤销，候选仍保留')
+}
+function showEnd(){requestAnimationFrame(()=>{if($('#scroll')){$('#scroll').scrollTop=$('#scroll').scrollHeight;remember()}})}
+function addFiles(files){
+ for(const f of files){
+  if(!(/\.(txt|md|png)$/i.test(f.name)||['image/png','text/plain','text/markdown'].includes(f.type))){toast('样板只接收 TXT、Markdown 或 PNG');continue}
+  if(f.size>12*1024*1024){toast('样板仅演示 12 MB 以内的文件');continue}
+  tempFiles.push(f)
+ }
+ state.chat=true;draw()
+}
+function sampleReply(t,route=false){
+ const ref=state.refs.map(r=>r.label).concat(tempFiles.length?[tempFiles.length+' 个临时附件']:[]).join('、')
+ state.messages.push({user:true,text:(ref?'〔'+ref+'〕\n':'')+t})
+ state.messages.push({user:false,drafts:route,text:route?'两版已备好。第一版从收据入手，第二版用钟匠下意识的动作泄露旧事。':state.trial?'第十一章里林安记得渡口，却没认出钟匠。可以保留这处错位，让钟匠先叫出他小时候的乳名。':'这间店有个很小的破绽。钟匠从来不问来人的名字，却知道要把椅子调到多高。'})
+ state.draft='';state.refs=[];tempFiles.length=0
+ if(route){saveScroll();state.lastChat=state.chat;state.chat=false;state.view='compare';state.wide=false}
+ draw();toast('样板预置回答 · 未联网')
+}
+function act(a){
+ const [k,id,part]=a.split('-');const i=Number(id)
+ if(k!=='confirm'&&k!=='place')close();if(!['see','file'].includes(k))$('#toast').hidden=true
+ $('#pop').hidden=true
+ if(['world','library','compare','desk'].includes(k)){if(k==='compare'&&state.view==='desk')state.lastChat=state.chat;go(k);return}
+ switch(k){
+ case 'intro':modal('StoryOS · R49 交互样板','这是一本可编辑的合成小说。先试「只带这个想法」，再读两版，选一句放回原文。到「世界」点选人物并试改关系。<br><br>回答、推演和两版文字均为预置示例。网页不联网。样例编辑和部分界面状态保存在此浏览器；临时文件刷新即清空。请只用合成材料。<br>'+btn('reset','重置样板','history','line'));break
+ case 'book':modal('雾港来信','<div class="volume flex">'+cover+'<div>第二卷 · 雾中人<br>当前第 '+(state.ch+1)+' 章<br><small>本机交互样板</small></div></div>'+btn('history','修改记录','history','choice')+btn('library','查看资料','files','choice')+btn('export','导出样例正文','arrow','choice'));break
+ case 'more':modal('书桌选项',btn('type','字号与阅读','book','choice')+btn('history','修改记录','history','choice')+btn('service','材料与接收方','clip','choice')+btn('export','导出样例 TXT','file','choice')+btn('intro','样板说明与重置','spark','choice'));break
+ case 'reset':proposal=null;state={...initial(),layout:defaults(),layouts:[],threads:[{seed:true}],active:0};pendingFiles.clear();tempFiles=[];pan=[0,0];zoom=1;selected=null;draw();toast('已重置样板');break
+ case 'export':{const url=URL.createObjectURL(new Blob([state.chapters.map((c,j)=>'第'+(j+1)+'章 '+c.title+'\n\n'+c.text).join('\n\n')],{type:'text/plain'}));const link=document.createElement('a');link.href=url;link.download='雾港来信-样例.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);break}
+ case 'ch':state.fromMap=false;state.ch=i;state.scroll=0;state.caret=0;if(innerWidth<1100)state.menu=false;draw();break
+ case 'new':modal('新章','<label>章名<input id="newtitle" placeholder="可稍后再填"></label>'+btn('create','开始写','pen','primary'));break
+ case 'create':state.chapters.push({title:$('#newtitle').value.trim()||'未命名',text:''});state.ch=state.chapters.length-1;state.scroll=state.caret=0;draw();$('#pageText').focus();break
+ case 'nav':state.menu=!state.menu;draw();break
+ case 'focus':endPreview(false);if(state.focus){state.menu=state.oldMenu;state.chat=state.oldChat;state.focus=false}else{state.oldMenu=state.menu;state.oldChat=state.chat;state.focus=true;state.menu=state.chat=false}state.view='desk';state.wide=false;draw();break
+ case 'chat':state.chat=!state.chat;state.wide=false;draw();break
+ case 'hideChat':state.chat=state.wide=false;draw();break
+ case 'newChat':switchThread(state.threads.length);break
+ case 'thread':switchThread(i);break
+ case 'threads':modal('雾港来信 · 对话记录',state.threads.map((t,j)=>btn('thread-'+j,(j+1)+'　'+threadTitle(t,j)+(t.draft||t.refs.length||pendingFiles.get(j)?.length?' · 待发':''),j===state.active?'check':'chat','choice')).reverse().join('')+btn('newChat','新对话','plus','soft'));break
+ case 'wide':state.wide=!state.wide;draw();break
+ case 'type':modal('阅读字号','<div class="row">'+[16,18,19,20,22,24].map(n=>btn('font-'+n,n+' px','',state.font===n?'soft':'line')).join('')+'</div>');break
+ case 'font':state.font=i;document.documentElement.style.setProperty('--size',i+'px');draw();break
+ case 'idea':tempFiles.length=0;state.refs=[];keep(ideas[i],'想法 '+(i+1));break
+ case 'see':modal(state.refs[i].label,H(state.refs[i].text)+'<br><small>仅随下一条发送 · 不附原件</small>');break
+ case 'remove':state.refs.splice(i,1);chips();break
+ case 'file':modal('临时材料',H(tempFiles[i].name)+' · '+Math.ceil(tempFiles[i].size/1024)+' KB<br>仅演示添加与移除。文件不上传、不持久保存。');break
+ case 'drop':tempFiles.splice(i,1);chips();break
+ case 'attach':$('#files').click();break
+ case 'generate':sampleReply(state.draft.trim()||'沿着这个想法写两版，先别揭底。',true);break
+ case 'send':if(state.view==='world'&&!state.refs.length&&!tempFiles.length&&/画布|布局|时间轴|章节轴|放在中间|居中|为中心|换个画法|分列|按章节排/.test(state.draft)){suggest(state.draft,true);break}if(state.draft.trim()||state.refs.length||tempFiles.length)sampleReply(state.draft.trim()||'一起看看。',/两版|试写/.test(state.draft));else $('#prompt').focus();break
+ case 'service':modal('本次接收方','<p>切换后暂停待发材料与引用，原稿和讨论留在本机。两个选项都只作本地演示。</p>'+['本机样板','另一服务（模拟）'].map((x,j)=>btn('receiver-'+j,x,state.recipient===x?'check':'','choice')).join(''));break
+ case 'receiver':{const n=['本机样板','另一服务（模拟）'][i];if(state.recipient!==n){state.recipient=n;pendingFiles.clear();tempFiles=[];state.refs=[];for(const t of state.threads)t.refs=[];toast('已切换 · 待发引用已移除')}draw();break}
+ case 'pick':pick(i,+part);break
+ case 'unpick':$('#pick').hidden=true;document.querySelectorAll('.picked').forEach(x=>x.classList.remove('picked'));selected=null;break
+ case 'draftAsk':keep(selected.s,'第 '+(selected.i+1)+' 版选句');break
+ case 'talk':keep(state.variants[i].join('\n'),'第 '+(i+1)+' 版');break
+ case 'tab':state.tab=i;draw();break
+ case 'edit':modal('接手第 '+(i+1)+' 版','<textarea aria-label="编辑试稿" id="editor" style="width:100%;min-height:220px;resize:vertical;font:18px/1.85 var(--serif);padding:14px;border:1px solid #d1dfed;border-radius:12px">'+H(state.variants[i].join('\n\n'))+'</textarea><div class="row"><small class="grow">只改本版，正文不变</small>'+btn('saveEdit-'+i,'保存这版','check','primary')+'</div>');break
+ case 'saveEdit':{const t=$('#editor').value.trim();if(!t){toast('保留原稿，试稿不能为空');break}state.variants[i]=t.split(/(?<=[。！？])\s*|\n+/).map(x=>x.trim()).filter(Boolean);state.tab=i;draw();break}
+ case 'preview':pos=0;preview();break
+ case 'place':pos=i;preview();break
+ case 'confirm':if(point.ch===11&&targetChapter().text===point.before){state.ch=point.ch;record(point.where);chapter().text=point.after;state.history[0].after=point.after;state.caret=point.after.length;state.view='desk';state.wide=false;state.chat=false;draw();close();showEnd();toast('已采用这句 · 可撤销')}else{close();toast('正文已变，请重新选位置')}break
+ case 'history':modal('修改记录',state.history.length?state.history.map((item,j)=>btn('restore-'+j,'第 '+(item.ch+1)+' 章 · '+item.label+'前','history','choice')).join(''):'尚未采用试稿。采用后，可以在这里找回当时的正文。');break
+ case 'restore':{const item=state.history[i];modal('查看旧稿','<div class="prose">'+H(item.text)+'</div>'+btn('revert-'+i,'恢复这份正文','undo','soft'));break}
+ case 'revert':{const item=state.history[i];state.ch=item.ch;record('恢复');chapter().text=item.text;state.history[0].after=item.text;state.scroll=0;go('desk');toast('已恢复旧稿');break}
+ case 'undo':undo();break
+ case 'all':case 'local':case 'change':state.sub=k;if(k==='change')state.node=0;zoom=1;pan=[0,0];draw();break
+ case 'node':state.node=i;draw();break
+ case 'larger':case 'smaller':zoom=Math.max(.25,Math.min(4,zoom+(k==='larger'?.15:-.15)));move();break
+ case 'center':fit();break
+ case 'arrange':arrange();break
+ case 'example':suggest(['围绕'+nodes[state.node][0],'按章节','分类分列'][i]);break
+ case 'applyMap':case 'cancelMap':endPreview(k==='applyMap');draw();break
+ case 'undoMap':if(proposal){endPreview(false);draw();break}if(!state.layouts.length){toast('还没有移动或换过布局');break}state.layout=state.layouts.pop();draw();fit();break
+ case 'restoreMap':if(proposal)endPreview(false);saveLayout(state.layout);state.layout=defaults();zoom=1;pan=[0,0];draw();break
+ case 'askNode':keep(nodes[state.node][0]+' · '+nodes[state.node][6],nodes[state.node][0]);break
+ case 'trial':state.trial=!state.trial;state.node=0;state.refs=state.refs.filter(r=>r.label!=='关系试改');draw();toast(state.trial?'试改已标出 · 原文保持不变':'已撤回关系试改');break
+ case 'infer':state.chat=true;state.refs=[{text:'林安与钟匠儿时相识',label:'关系试改'}];sampleReply('如果他们小时候就认识呢？');break
+ case 'jump':{state.fromMap=true;state.caret=0;const n=nodes[state.node];state.ch=n[5];state.scroll=0;go('desk');const el=$('#pageText'),idx=el.textContent.indexOf(n[4]);if(idx<0){toast('原句已修改，已回到对应章节');break}
+ const range=document.createRange();range.setStart(el.firstChild,idx);range.setEnd(el.firstChild,idx+n[4].length);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);const y=range.getBoundingClientRect().top;$('#scroll').scrollTop+=y-innerHeight*.42;toast('已定位原句');break}
+ case 'refSelection':keep(state.privateText,'选中文字');break
+ case 'saveSelection':state.notes.unshift(state.privateText);remember();toast('已留在资料里');break
+ case 'note':{const notes=[...state.notes,...ideas,'每卖掉一只表，钟匠就会忘记一位客人。'];keep(notes[i],'资料摘记');break}
+ }
+ remember()
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled&&(!b.matches(".node")||!e.detail))act(b.dataset.act)})
+document.addEventListener('mouseup',e=>{
+ if(e.target.closest('#pop,button,dialog'))return
+ const s=getSelection()
+ const pop=$('#pop')
+ pop.hidden=true
+ if(!s.rangeCount||!s.toString().trim()||!e.target.closest('#pageText,.assistant'))return
+ const box=s.getRangeAt(0).getBoundingClientRect()
+ state.privateText=s.toString().trim()
+ pop.innerHTML=btn('refSelection','带去聊','cliptext')+btn('saveSelection','留作想法','bookmark')
+ pop.style.left=Math.max(8,Math.min(innerWidth-238,box.left+box.width/2-106))+'px'
+ pop.style.top=Math.max(65,box.top-52)+'px';pop.hidden=false
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('#dlg').open){if(proposal)act('cancelMap');else if(!$('#pop').hidden)$('#pop').hidden=true;else if(!$('#pick').hidden)act('unpick');else if(state.wide)act('wide');else if(state.focus)act('focus');else if(state.chat&&innerWidth<861)act('hideChat')}
+ if(e.isComposing||$('#dlg').open)return
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!e.target.closest('input,textarea,[contenteditable]')){e.preventDefault();state.view==='world'?act('undoMap'):undo()}
+})
+$('#files').onchange=e=>{addFiles([...e.target.files]);e.target.value=''}
+document.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();$('#workspace').classList.add('drop')}})
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('#workspace').classList.remove('drop')})
+document.addEventListener('drop',e=>{if(e.dataTransfer.files.length){e.preventDefault();$('#workspace').classList.remove('drop');addFiles([...e.dataTransfer.files])}})
+document.addEventListener('paste',e=>{if(e.clipboardData.files.length){e.preventDefault();addFiles([...e.clipboardData.files])}})
+draw()
+</script></body></html>

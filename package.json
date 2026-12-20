@@ -1,0 +1,62 @@
+{
+  "name": "storyos-dsh",
+  "version": "0.1.0",
+  "private": true,
+  "description": "StoryOS 首版：在 DeepSeek Harness 中以作品为中心的本地写作环境（DSH 插件）",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "dsh": "^0.3.0-rc.3",
+    "node": ">=24.0.0"
+  },
+  "exports": {
+    ".": "./dist/host.js",
+    "./client": "./dist/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "dist",
+    "locale",
+    "docs/r49/index.html",
+    "README.md",
+    "icon.svg",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:r49": "node scripts/build-r49.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run test:r49 && npm run test:legacy",
+    "test:r49": "node --import tsx --test --test-force-exit --test-concurrency=1 tests/r49/*.test.ts",
+    "test:legacy": "node --import tsx --test --test-force-exit --test-concurrency=1 tests/unit/*.test.ts tests/r43/*.test.ts tests/r44/*.test.ts tests/r45/*.test.ts tests/r46/*.test.ts tests/r47/*.test.ts tests/r48/*.test.ts",
+    "benchmark": "node --import tsx tests/perf/scale-benchmark.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  },
+  "dependencies": {
+    "diff": "^8.0.2"
+  }
+}

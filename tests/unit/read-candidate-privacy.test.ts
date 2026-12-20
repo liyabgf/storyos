@@ -1,0 +1,41 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { StoryStore } from '../../src/domain/store.ts'
+import { WorkService } from '../../src/domain/work-service.ts'
+import { WorldService } from '../../src/domain/world-service.ts'
+import { LibraryService } from '../../src/domain/library-service.ts'
+import { ExploreService } from '../../src/host/explore-service.ts'
+import { AgentService } from '../../src/host/agent-service.ts'
+import { FakeLlm, candidateFake, waitUntil } from '../helpers/fake-llm.ts'
+
+test('C3 二轮自审修复：read_candidate 默认只回最多180字预览，不夹带完整成稿/草稿/提纲/保留理由；只有 full=true 才读全文', async () => {
+  const cand = candidateFake(); let next: any = null
+  const llm = new FakeLlm((input: any, idx: number) => { const p = String(input.purpose || ''); if (p === 'storyos_chat') { if (next) { const args = next; next = null; return { toolCalls: [{ id: 'call_read_priv', name: 'storyos_read_candidate', arguments: JSON.stringify(args) }], usage: { inputTokens: 15, outputTokens: 8, totalTokens: 23 } } } return { text: '好。', usage: { inputTokens: 10, outputTokens: 5, totalTokens: 15 } } } if (p.includes('candidate_')) return cand.handler(input, idx, cand as any); return { text: '已读。', usage: { inputTokens: 20, outputTokens: 10, totalTokens: 30 } } })
+  const dir = mkdtempSync(join(tmpdir(), 'storyos-readpriv-')); const store = new StoryStore({ dataDir: dir }); const works = new WorkService(store); const world = new WorldService(works); const library = new LibraryService(works); const explore = new ExploreService({ works, world, library }, llm as any, {}); const agent = new AgentService({ works, world, library }, llm as any, explore, {}); const run = async (payload: any) => { const s = agent.sendChat(payload); await waitUntil(() => ['done', 'failed', 'cancelled', 'unknown'].includes((store.one('SELECT status FROM runs WHERE id=?', s.runId) as any)?.status)); return agent.getRun(s.runId) }
+  try {
+    const w = works.createWork({ title: '候选读取边界' }); works.saveParagraph(w.workId, w.paragraphId, '原段。'); const { batch } = explore.createBatch({ workId: w.workId, scope: 'paragraph', targetParagraphId: w.paragraphId, versions: 1, instruction: '生成一个候选后验证读取边界' }); const b = await explore.waitForBatch(batch.id, 8000); assert.equal(b.status, 'done'); const cid = b.candidates[0].id
+    const longText = '长候选预览起点：' + '雨声落在灯罩边缘，她把伞往旁边挪了半步。'.repeat(28) + 'FULL_TAIL_不得默认返回'
+    assert.ok(Array.from(longText).length > 500)
+    store.run('UPDATE candidates SET final_text=?, plan=?, draft=?, critique=?, keep_reason=? WHERE id=?', longText, 'PLAN_ONLY_FULL_SECRET', 'DRAFT_ONLY_FULL_SECRET', 'CRITIQUE_ONLY_FULL_SECRET', 'KEEP_REASON_ONLY_FULL_SECRET', cid)
+    next = { idx: 1 }; let r = await run({ workId: w.workId, text: '只看看第1版的简短预览就好，不要全文，也不要改任何东西。' }); assert.equal(r.status, 'done'); const tc = r.toolCalls[0]; assert.equal(tc.name, 'storyos_read_candidate'); assert.equal(tc.isError, false, JSON.stringify(tc.result)); const expectedPreview = Array.from(longText).slice(0, 180).join(''); assert.equal(tc.result.preview, expectedPreview); assert.equal(Array.from(tc.result.preview).length, 180); assert.equal(tc.result.finalText, undefined, '默认读取绝不再携带完整 finalText'); assert.equal(tc.result.keepReason, undefined); for (const k of ['plan', 'draft', 'critique', 'finalJson']) assert.equal(tc.result[k], undefined, '默认读取不得携带 ' + k); const rawTool = JSON.stringify(tc.result); for (const secret of ['FULL_TAIL_不得默认返回', 'PLAN_ONLY_FULL_SECRET', 'DRAFT_ONLY_FULL_SECRET', 'CRITIQUE_ONLY_FULL_SECRET', 'KEEP_REASON_ONLY_FULL_SECRET']) assert.ok(!rawTool.includes(secret), '默认工具结果泄露 ' + secret + ' / previewLen=' + (tc.result.preview || '').length)
+    // 同批另一轮不因上一轮点名/预览继承全文；默认仍只有预览。
+    next = { candidateId: cid }; r = await run({ conversationId: r.conversationId, workId: w.workId, text: '再只看看状态，不要读取全文。' }); const def2 = r.toolCalls[0].result; assert.equal(def2.finalText, undefined); assert.ok(!JSON.stringify(def2).includes('FULL_TAIL_不得默认返回')); assert.equal(def2.part, undefined, '不点名句段时连 last-sentence 也不返回')
+    // 作者明确要求完整候选全文：full=true 才返回，并带其提纲/草稿/复读/保留理由。
+    next = { candidateId: cid, full: true }; r = await run({ conversationId: r.conversationId, workId: w.workId, text: '这次我明确要求看这一版的完整候选全文、提纲、草稿和保留理由，只读不改。' }); const full = r.toolCalls[0].result; assert.equal(full.finalText, longText); assert.equal(full.plan, 'PLAN_ONLY_FULL_SECRET'); assert.equal(full.draft, 'DRAFT_ONLY_FULL_SECRET'); assert.equal(full.critique, 'CRITIQUE_ONLY_FULL_SECRET'); assert.equal(full.keepReason, 'KEEP_REASON_ONLY_FULL_SECRET')
+    assert.equal(explore.candidateView(cid).status, 'done'); assert.equal(works.getSnapshot(w.workId).chapters[0].paragraphs[0].text, '原段。')
+  } finally { store.close(); rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('V19/V08 效率修复：查看运行中候选只短等一次，完成后直接返回预览；超时如实 pending 并禁止轮询话术', async () => {
+  const cand = candidateFake(); let next: any = null
+  const llm = new FakeLlm((input: any, idx: number) => { const p = String(input.purpose || ''); if (p === 'storyos_chat') { if (next) { const args = next; next = null; return { toolCalls: [{ id: 'call_read_wait', name: 'storyos_read_candidate', arguments: JSON.stringify(args) }], usage: { inputTokens: 15, outputTokens: 8, totalTokens: 23 } } } return { text: '好。', usage: { inputTokens: 10, outputTokens: 5, totalTokens: 15 } } } if (p.includes('candidate_')) return cand.handler(input, idx, cand as any); return { text: '已读。', usage: { inputTokens: 20, outputTokens: 10, totalTokens: 30 } } })
+  const dir = mkdtempSync(join(tmpdir(), 'storyos-readwait-')); const store = new StoryStore({ dataDir: dir }); const works = new WorkService(store); const world = new WorldService(works); const library = new LibraryService(works); const explore = new ExploreService({ works, world, library }, llm as any, {}); const agent = new AgentService({ works, world, library }, llm as any, explore, { candidateReadWaitMs: 140 }); const run = async (payload: any) => { const s = agent.sendChat(payload); await waitUntil(() => ['done', 'failed', 'cancelled', 'unknown'].includes((store.one('SELECT status FROM runs WHERE id=?', s.runId) as any)?.status)); return agent.getRun(s.runId) }
+  try { const w = works.createWork({ title: '运行中候选只读等待' }); works.saveParagraph(w.workId, w.paragraphId, '原段。'); const { batch } = explore.createBatch({ workId: w.workId, scope: 'paragraph', targetParagraphId: w.paragraphId, versions: 1, instruction: '生成后模拟仍在收尾' }); const b = await explore.waitForBatch(batch.id, 8000); const cid = b.candidates[0].id; const finalText = explore.candidateView(cid).finalText; assert.ok(finalText)
+    store.run("UPDATE candidates SET status='running', phase='revising' WHERE id=?", cid); setTimeout(() => store.run("UPDATE candidates SET status='done', phase='done' WHERE id=?", cid), 45)
+    next = { candidateId: cid }; const started = Date.now(); const r = await run({ workId: w.workId, text: '看看刚那版好了没有，只读预览。' }); const tc = r.toolCalls[0]; assert.equal(tc.isError, false, JSON.stringify(tc.result)); assert.equal(tc.result.status, 'done'); assert.equal(tc.result.preview, Array.from(finalText).slice(0, 180).join('')); assert.equal(tc.result.pending, undefined); assert.ok(Date.now() - started >= 35, '运行中读工具应等待而非立即空回')
+    store.run("UPDATE candidates SET status='running', phase='rereading' WHERE id=?", cid); next = { candidateId: cid }; const slow = await run({ conversationId: r.conversationId, workId: w.workId, text: '还在运行就告诉我状态，不要再轮询。' }); const tc2 = slow.toolCalls[0]; assert.equal(tc2.isError, false); assert.equal(tc2.result.status, 'running'); assert.equal(tc2.result.pending, true); assert.equal(tc2.result.preview, undefined); assert.equal(tc2.result.finalText, undefined); assert.match(tc2.result.note, /不要.*反复.*轮询/); assert.equal(works.getSnapshot(w.workId).chapters[0].paragraphs[0].text, '原段。')
+  } finally { store.close(); rmSync(dir, { recursive: true, force: true }) }
+})
